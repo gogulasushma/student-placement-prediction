@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Placement SaaS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🤖 PlacementAI</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Model</a>
+        <a href="#">About</a>
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+    <div class="hero-text">
+        <h1>AI-Powered Placement Prediction</h1>
+        <p>Predict your placement chances instantly using Machine Learning</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+
+        <h2>Student Profile Input</h2>
+
+        <form action="/predict" method="post" onsubmit="showLoading()">
+
+            <input type="text" name="aptitude" placeholder="Aptitude Score" required>
+
+            <input type="text" name="cgpa" placeholder="CGPA (0 - 10)" required>
+
+            <input type="text" name="internship" placeholder="Internship (0 or 1)" required>
+
+            <button type="submit">Run AI Prediction</button>
+        </form>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading" style="display:none;">
+            🤖 AI Model Processing...
+            <div class="spinner"></div>
+        </div>
+
+        <!-- RESULT -->
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+</script>
+
+</body>
+</html>
